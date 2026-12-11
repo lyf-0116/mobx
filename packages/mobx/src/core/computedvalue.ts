@@ -216,7 +216,10 @@ export class ComputedValue<T> implements IObservable, IWritableComputedValue<T>,
         } else {
             const wasBeingObserved = this.isBeingObserved
             reportObserved(this)
-            if (shouldCompute(this)) {
+            if (
+                shouldCompute(this) ||
+                (globalState.trackingDerivation === null && isCaughtException(this.value_))
+            ) {
                 let prevTrackingContext = globalState.trackingContext
                 if (!prevTrackingContext && (this.keepAlive_ || this.isBeingObserved)) {
                     // An observed or keep-alive computed can be recomputed by an untracked
